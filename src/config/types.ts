@@ -9,7 +9,17 @@ export type IconName =
   | "uruguay"
   | "whatsapp"
   | "instagram"
-  | "facebook";
+  | "facebook"
+  | "linkedin"
+  | "home"
+  | "plus"
+  | "building"
+  | "settings"
+  | "factory"
+  | "arrows"
+  | "check"
+  | "compass"
+  | "wrench";
 
 export type Img = { src: string; alt: string };
 
@@ -20,17 +30,20 @@ export type SiteConfig = {
   /** Datos del negocio */
   brand: {
     name: string;
-    /** Texto del logo (navbar y footer), ej. "PRÁCTICOS" */
+    /** Texto del logo (navbar y footer). */
     logoText: string;
     tagline: string;
     /** Si logo es null se muestra el nombre en texto */
     logo: Img | null;
-    /** Ícono de la pestaña, ej: /cliente/favicon.png */
-    favicon: string;
+    /** Ícono opcional de la pestaña. */
+    favicon?: string;
     instagram?: { handle: string; url: string };
+    linkedin?: { handle: string; url: string };
     /** Si no hay URL, el dato no se muestra en Contacto */
     facebook?: { handle: string; url: string };
     location?: string;
+    phone?: { display: string; href: string };
+    email?: { display: string; href: string };
   };
 
   /** Metadata / SEO */
@@ -71,9 +84,9 @@ export type SiteConfig = {
   };
 
   whatsapp: {
-    /** Solo dígitos, con código de país. Ej: 59894444517 */
+    /** Solo dígitos, con código de país. */
     number: string;
-    /** Cómo se muestra el número en Contacto. Ej: 094 444 517 */
+    /** Cómo se muestra el número en Contacto. */
     display: string;
     /** Texto del botón del header / flotante */
     buttonLabel: string;
@@ -102,7 +115,7 @@ export type SiteConfig = {
   /** Textos de la navegación del header */
   nav: {
     ariaLabel: string;
-    productos: string;
+    servicios: string;
     trabajos: string;
     nosotros: string;
     contacto: string;
@@ -154,12 +167,42 @@ export type SiteConfig = {
     items: {
       name: string;
       description: string;
-      image: Img;
+      image?: Img;
       /** object-position CSS de la foto en la card (ej. "30% center") */
       position?: string;
       /** Mensaje de WhatsApp propio; si falta usa whatsapp.messages.product */
       message?: string;
     }[];
+  };
+
+  companyIntro: {
+    title: string;
+    text: string;
+    highlight: string;
+  };
+
+  servicesPreview: {
+    title: string;
+    intro: string;
+    items: { name: string; description: string; href: string; image: Img }[];
+  };
+
+  sectors: {
+    title: string;
+    intro: string;
+    items: { name: string; description: string; icon: IconName }[];
+  };
+
+  featuredProjects: {
+    title: string;
+    intro: string;
+    background: Img;
+    items: { name: string; type: string; href: string; image: Img }[];
+  };
+
+  faq: {
+    title: string;
+    items: { question: string; answer: string }[];
   };
 
   gallery: {
@@ -207,7 +250,7 @@ export type SiteConfig = {
     title: string;
     text: string;
     /** Foto a sangre, columna izquierda */
-    foto: Img & { position?: string };
+    foto?: Img & { position?: string };
     form: {
       nameLabel: string;
       messageLabel: string;

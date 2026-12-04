@@ -1,10 +1,7 @@
-import { practicos } from "./practicos";
+import { acerosDelSur } from "./aceros-del-sur";
 import type { SiteConfig } from "./types";
 
 /**
- * Cliente activo. Para una nueva landing:
- *   1) copiá src/config/practicos.ts a src/config/<cliente>.ts
- *   2) importalo acá y asignalo a `site`
- *   3) poné las fotos en public/<cliente>/
+ * Cliente activo de esta landing.
  */
-export const site: SiteConfig = practicos;
+export const site: SiteConfig = acerosDelSur;

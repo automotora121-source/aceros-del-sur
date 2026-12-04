@@ -1,0 +1,50 @@
+import Image from "next/image";
+import { site } from "@/config";
+import { Reveal } from "./Reveal";
+
+export function FeaturedProjects() {
+  const content = site.featuredProjects;
+  return (
+    <section id="proyectos" className="relative isolate overflow-hidden bg-footer text-on-footer">
+      <Image
+        src={content.background.src}
+        alt={content.background.alt}
+        fill
+        sizes="100vw"
+        className="-z-20 object-cover object-center opacity-25"
+      />
+      <div className="absolute inset-0 -z-10 bg-[#071a32]/90" />
+      <div className="container-site py-16 md:py-24">
+        <div className="max-w-3xl">
+          <h2 className="font-display text-4xl font-bold leading-[0.95] sm:text-5xl">
+            {content.title}
+          </h2>
+          <p className="mt-5 text-lg leading-relaxed text-on-footer-muted">{content.intro}</p>
+        </div>
+        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          {content.items.map((item, i) => (
+            <Reveal as="li" delay={i * 80} key={item.name}>
+              <a href={item.href} className="group block overflow-hidden rounded-2xl bg-white text-ink">
+                <div className="relative aspect-[4/3] overflow-hidden bg-surface-alt">
+                  <Image
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    fill
+                    sizes="(min-width:768px) 33vw, 100vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-[#071a32]/35" />
+                </div>
+                <div className="p-5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-accent">{item.type}</p>
+                  <h3 className="mt-2 font-display text-2xl font-bold">{item.name}</h3>
+                  <span className="mt-4 inline-flex font-semibold text-accent">Ver proyecto →</span>
+                </div>
+              </a>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

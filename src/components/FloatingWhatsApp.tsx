@@ -43,12 +43,15 @@ export function FloatingWhatsApp() {
 
   useEffect(() => {
     if (bubbleClosed()) return;
-    setClosed(false);
+    const open = window.setTimeout(() => setClosed(false), 0);
     const t = setTimeout(
       () => setBubbleReady(true),
       f.bubbleDelaySeconds * 1000,
     );
-    return () => clearTimeout(t);
+    return () => {
+      clearTimeout(open);
+      clearTimeout(t);
+    };
   }, [f.bubbleDelaySeconds]);
 
   const closeBubble = () => {
@@ -70,7 +73,7 @@ export function FloatingWhatsApp() {
           : "pointer-events-none translate-y-6 opacity-0"
       }`}
     >
-      {showBubble && (
+      {showBubble && f.bubbleText && (
         <div
           role="status"
           className="relative mb-3 hidden w-64 max-w-[calc(100vw-2rem)] md:block rounded-2xl bg-card p-4 pr-9 text-sm text-ink shadow-xl ring-1 ring-line"

@@ -10,18 +10,18 @@ export function Hero() {
   const { hero, whatsapp } = site;
   const fotos = hero.fotos;
   const [idx, setIdx] = useState(0);
-  const [started, setStarted] = useState(false);
-  const [reduced, setReduced] = useState(false);
+  const [started] = useState(true);
+  const [reduced, setReduced] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const multiple = fotos.length > 1 && !reduced;
   const ms = (hero.intervalSeconds ?? 5) * 1000;
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
     const onChange = () => setReduced(mq.matches);
     mq.addEventListener("change", onChange);
-    setStarted(true);
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
@@ -74,6 +74,9 @@ export function Hero() {
             />
           );
         })}
+        {!fotos.length && (
+          <div className="absolute inset-0 bg-[linear-gradient(135deg,#050b13_0%,#0b1c30_48%,#163f68_100%)]" />
+        )}
       </div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-overlay via-overlay/60 to-overlay/30" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-overlay/70 via-transparent to-transparent" />

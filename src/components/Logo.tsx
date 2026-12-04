@@ -9,12 +9,15 @@ export function Logo({
   variant = "light",
   priority = false,
   compact = false,
+  large = false,
   className = "",
 }: {
   variant?: "light" | "dark";
   priority?: boolean;
   /** Versión levemente más chica (navbar con scroll), con transition */
   compact?: boolean;
+  /** Versión ampliada para el footer. */
+  large?: boolean;
   className?: string;
 }) {
   const { brand } = site;
@@ -28,13 +31,13 @@ export function Logo({
           width={96}
           height={96}
           priority={priority}
-          className={`shrink-0 transition-[width,height] duration-300 ${compact ? "h-9 w-9" : "h-11 w-11"}`}
+          className={`shrink-0 transition-[width,height] duration-300 ${large ? "h-16 w-16" : compact ? "h-9 w-9" : "h-11 w-11"}`}
         />
       )}
       <span className="flex flex-col items-start leading-none">
         <span
           className={`font-brand font-extrabold uppercase tracking-[0.04em] transition-[font-size] duration-300 ${
-            compact ? "text-[1.25rem]" : "text-[1.45rem]"
+            large ? "text-[1.65rem]" : compact ? "text-[1.25rem]" : "text-[1.45rem]"
           }`}
         >
           {brand.logoText}

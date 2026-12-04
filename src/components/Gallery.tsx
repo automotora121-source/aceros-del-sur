@@ -6,7 +6,7 @@ import { SectionHeading } from "./Section";
 export function Gallery() {
   const { gallery } = site;
   return (
-    <section id="trabajos">
+    <section id="proyectos">
       <div className="container-site py-16 md:py-24">
         <SectionHeading title={gallery.title} intro={gallery.intro} />
         <ul className="grid grid-cols-2 gap-2 sm:gap-4 md:grid-cols-4">

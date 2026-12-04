@@ -1,10 +1,10 @@
-// Genera fotos placeholder (gradiente carbón + cobre) con los nombres que espera la config.
-// Uso: node scripts/make-placeholders.mjs practicos   (no pisa archivos existentes)
+// Genera imágenes placeholder abstractas con los nombres que espera una config.
+// Uso: node scripts/make-placeholders.mjs cliente   (no pisa archivos existentes)
 import { deflateSync } from "node:zlib";
 import { existsSync, mkdirSync, writeFileSync, unlinkSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
-const client = process.argv[2] ?? "practicos";
+const client = process.argv[2] ?? "cliente";
 const dir = `public/${client}`;
 mkdirSync(dir, { recursive: true });
 
@@ -47,7 +47,7 @@ function png(w, h, seed) {
 
 const jpgs = [
   ["hero.jpg", 1600, 1000],
-  ...["articulos-fuego","parrilleros","frentes-parrillero","puertas-guillotina","estufas","campanas","asadores-criollos","estructuras-muebles"]
+  ...["servicio-01","servicio-02","servicio-03","servicio-04","servicio-05","servicio-06","servicio-07","servicio-08"]
     .map((n) => [`cat-${n}.jpg`, 800, 1000]),
   ...[1,2,3,4,5,6,7,8].map((n) => [`trabajo-0${n}.jpg`, 1000, 1000]),
 ];

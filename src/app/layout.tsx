@@ -25,7 +25,16 @@ const body = Inter({
 export const metadata: Metadata = {
   title: site.meta.title,
   description: site.meta.description,
-  icons: { icon: site.brand.favicon },
+  icons: site.brand.favicon ? { icon: site.brand.favicon } : undefined,
+  openGraph: {
+    title: site.meta.title,
+    description: site.meta.description,
+    type: "website",
+    locale: site.meta.lang,
+    images: site.brand.logo
+      ? [{ url: site.brand.logo.src, alt: site.brand.logo.alt }]
+      : undefined,
+  },
   robots: !site.seo.indexar
     ? { index: false, follow: false, nocache: true }
     : undefined,

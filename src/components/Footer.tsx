@@ -35,7 +35,7 @@ export function Footer() {
       <div className="container-site py-8 md:py-10">
         <div className="grid gap-6 text-center md:grid-cols-2 md:gap-10 md:text-left">
           <div className="flex flex-col items-center md:items-start">
-            <Logo variant="dark" />
+            <Logo variant="dark" large />
             <p className="mt-3 max-w-xs text-sm leading-relaxed">
               {footer.text}
             </p>
@@ -56,12 +56,26 @@ export function Footer() {
                   label={brand.instagram.handle}
                 />
               )}
+              {brand.linkedin && (
+                <SocialIcon
+                  icon="linkedin"
+                  href={brand.linkedin.url}
+                  label={brand.linkedin.handle}
+                />
+              )}
               {brand.facebook?.url && (
                 <SocialIcon
                   icon="facebook"
                   href={brand.facebook.url}
                   label={brand.facebook.handle}
                 />
+              )}
+            </div>
+            <div className="mt-4 space-y-1 text-sm">
+              {brand.email && (
+                <a className="transition-colors hover:text-accent-light" href={brand.email.href}>
+                  {brand.email.display}
+                </a>
               )}
             </div>
           </div>

@@ -35,15 +35,19 @@ export function Contact() {
 
   return (
     <section id="contacto" className="grid bg-bg md:grid-cols-2">
-      <Reveal className="relative aspect-[4/3] md:aspect-auto md:min-h-[520px]">
-        <Image
-          src={contact.foto.src}
-          alt={contact.foto.alt}
-          fill
-          sizes="(min-width:768px) 50vw, 100vw"
-          style={{ objectPosition: contact.foto.position }}
-          className="object-cover"
-        />
+      <Reveal className="relative aspect-[4/3] overflow-hidden bg-[linear-gradient(135deg,#07111f,#193858)] md:aspect-auto md:min-h-[520px]">
+        {contact.foto ? (
+          <Image
+            src={contact.foto.src}
+            alt={contact.foto.alt}
+            fill
+            sizes="(min-width:768px) 50vw, 100vw"
+            style={{ objectPosition: contact.foto.position }}
+            className="object-cover"
+          />
+        ) : (
+          <div className="absolute inset-0 bg-[linear-gradient(145deg,transparent_35%,rgba(47,137,207,.32)),repeating-linear-gradient(135deg,transparent_0_24px,rgba(255,255,255,.05)_24px_26px)]" />
+        )}
       </Reveal>
 
       <Reveal

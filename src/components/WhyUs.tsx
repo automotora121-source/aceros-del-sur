@@ -6,7 +6,7 @@ import { SectionHeading } from "./Section";
 export function WhyUs() {
   const { whyUs } = site;
   return (
-    <section id="nosotros" className="container-site py-16 md:py-24">
+    <section id="empresa" className="container-site py-16 md:py-24">
       <SectionHeading title={whyUs.title} intro={whyUs.intro} />
       <ul className="grid gap-4 md:grid-cols-3 md:gap-6">
         {whyUs.items.map((it, i) => (

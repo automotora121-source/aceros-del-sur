@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { site } from "@/config";
 import { waLink } from "@/lib/whatsapp";
 import { Logo } from "./Logo";
@@ -12,10 +13,10 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const links = [
-    sections.categories && { href: "#productos", label: nav.productos },
-    sections.gallery && { href: "#trabajos", label: nav.trabajos },
-    sections.whyUs && { href: "#nosotros", label: nav.nosotros },
-    sections.contact && { href: "#contacto", label: nav.contacto },
+    sections.whyUs && { href: "/empresa", label: nav.nosotros },
+    sections.categories && { href: "/#servicios", label: nav.servicios },
+    sections.gallery && { href: "/#proyectos", label: nav.trabajos },
+    sections.contact && { href: "/#contacto", label: nav.contacto },
   ].filter(Boolean) as { href: string; label: string }[];
 
   useEffect(() => {
@@ -35,7 +36,7 @@ export function Header() {
       },
       { rootMargin: "-45% 0px -54% 0px" },
     );
-    links.forEach((l) => {
+    links.filter((l) => l.href.startsWith("#")).forEach((l) => {
       const el = document.querySelector(l.href);
       if (el) io.observe(el);
     });
@@ -76,9 +77,9 @@ export function Header() {
           scrolled ? "h-[3.75rem]" : "h-[4.5rem]"
         }`}
       >
-        <a href="#" aria-label={site.brand.name} onClick={() => setOpen(false)}>
+        <Link href="/" aria-label={site.brand.name} onClick={() => setOpen(false)}>
           <Logo variant="light" priority compact={scrolled} />
-        </a>
+        </Link>
 
         <nav
           className="hidden items-center gap-8 md:flex"
