@@ -1,15 +1,15 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
 import { services } from "@/data/services";
+import { siteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   return [
-    { url: `${base}/` },
-    { url: `${base}/empresa` },
-    ...services.map((service) => ({ url: `${base}/servicios/${service.slug}` })),
-    ...projects.map((project) => ({ url: `${base}/proyectos/${project.slug}` })),
+    { url: siteUrl },
+    { url: `${siteUrl}/empresa` },
+    ...services.map((service) => ({ url: `${siteUrl}/servicios/${service.slug}` })),
+    ...projects.map((project) => ({ url: `${siteUrl}/proyectos/${project.slug}` })),
   ];
 }

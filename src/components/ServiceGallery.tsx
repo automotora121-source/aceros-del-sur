@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Photo } from "./Photo";
 import { useCallback, useEffect, useState } from "react";
 import type { Img } from "@/config/types";
 
@@ -38,7 +38,7 @@ export function ServiceGallery({ images, title = "Trabajos realizados" }: { imag
           {images.slice(0, 6).map((image, index) => (
             <li key={image.src}>
               <button type="button" onClick={() => setActive(index)} className="group relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-surface-alt text-left focus:outline-none focus:ring-2 focus:ring-accent" aria-label={`Ampliar imagen: ${image.alt}`}>
-                <Image src={image.src} alt={image.alt} fill sizes="(min-width:768px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                <Photo src={image.src} alt={image.alt} sizes="(min-width:768px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" style={{ objectPosition: image.position }} />
               </button>
             </li>
           ))}
@@ -49,7 +49,7 @@ export function ServiceGallery({ images, title = "Trabajos realizados" }: { imag
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#050b13]/95 p-5" role="dialog" aria-modal="true" aria-label="Visor de imágenes" onClick={close}>
           <div className="relative w-full max-w-5xl" onClick={(event) => event.stopPropagation()}>
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-black">
-              <Image src={images[active].src} alt={images[active].alt} fill sizes="100vw" className="object-contain" priority />
+              <Photo hero src={images[active].src} alt={images[active].alt} className="object-contain" />
             </div>
             <button type="button" onClick={close} aria-label="Cerrar visor" className="absolute -right-2 -top-12 flex h-10 w-10 items-center justify-center rounded-full text-3xl text-white hover:bg-white/10">×</button>
             <button type="button" onClick={previous} aria-label="Imagen anterior" className="absolute left-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-3xl text-white hover:bg-black/75">‹</button>

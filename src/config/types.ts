@@ -21,10 +21,11 @@ export type IconName =
   | "compass"
   | "wrench";
 
-export type Img = { src: string; alt: string };
+/** `position` = object-position CSS para ajustar el recorte */
+export type Img = { src: string; alt: string; position?: string };
 
 /** Foto del hero. `position` = object-position CSS (ej. "center 30%", "left center") */
-export type HeroPhoto = Img & { position?: string };
+export type HeroPhoto = Img;
 
 export type SiteConfig = {
   /** Datos del negocio */
@@ -42,6 +43,8 @@ export type SiteConfig = {
     /** Si no hay URL, el dato no se muestra en Contacto */
     facebook?: { handle: string; url: string };
     location?: string;
+    /** Dirección física. `country` es el código ISO (ej. "UY") */
+    address?: { street: string; locality: string; region: string; postalCode: string; country: string; mapsUrl: string };
     phone?: { display: string; href: string };
     email?: { display: string; href: string };
   };
@@ -56,6 +59,8 @@ export type SiteConfig = {
   seo: {
     /** false = noindex/nofollow (sitio en construcción). true = indexable */
     indexar: boolean;
+    /** Dominio público, sin barra final. NEXT_PUBLIC_SITE_URL lo pisa. */
+    url: string;
   };
 
   /** Colores (se inyectan como variables CSS) */
@@ -128,6 +133,7 @@ export type SiteConfig = {
     header: boolean;
     hero: boolean;
     marquee: boolean;
+    clients: boolean;
     categories: boolean;
     gallery: boolean;
     whyUs: boolean;
@@ -143,6 +149,20 @@ export type SiteConfig = {
     items: string[];
     /** Segundos por vuelta completa (default 30; más alto = más lento) */
     durationSeconds?: number;
+  };
+
+  /** Tira de logos de clientes (se desliza sola, arriba de "Proyectos destacados") */
+  clients: {
+    title: string;
+    /** Segundos por vuelta completa (más alto = más lento) */
+    durationSeconds?: number;
+    items: {
+      name: string;
+      /** false = no se muestra (ej. aún sin logo) */
+      visible: boolean;
+      /** width/height = tamaño en pantalla (px, escritorio) ya emparejado visualmente */
+      logo?: { src: string; width: number; height: number };
+    }[];
   };
 
   hero: {
@@ -197,7 +217,7 @@ export type SiteConfig = {
     title: string;
     intro: string;
     background: Img;
-    items: { name: string; type: string; href: string; image: Img }[];
+    items: { name: string; type: string; href: string; image: Img; position?: string }[];
   };
 
   faq: {

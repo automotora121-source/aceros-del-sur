@@ -1,9 +1,10 @@
 "use client";
 
-import Image from "next/image";
+import { Photo } from "./Photo";
 import { useState } from "react";
 import { site } from "@/config";
 import { waLink } from "@/lib/whatsapp";
+import { Address } from "./Address";
 import { WhatsAppIcon } from "./Icons";
 import { Reveal } from "./Reveal";
 
@@ -35,13 +36,14 @@ export function Contact() {
 
   return (
     <section id="contacto" className="grid bg-bg md:grid-cols-2">
-      <Reveal className="relative aspect-[4/3] overflow-hidden bg-[linear-gradient(135deg,#07111f,#193858)] md:aspect-auto md:min-h-[520px]">
+      <Reveal className="relative hidden overflow-hidden bg-[linear-gradient(135deg,#07111f,#193858)] md:block md:min-h-[520px]">
         {contact.foto ? (
-          <Image
+          <Photo
+            sizes="(min-width:768px) 50vw, 100vw"
             src={contact.foto.src}
             alt={contact.foto.alt}
-            fill
-            sizes="(min-width:768px) 50vw, 100vw"
+           
+           
             style={{ objectPosition: contact.foto.position }}
             className="object-cover"
           />
@@ -128,6 +130,8 @@ export function Contact() {
             {f.submit}
           </button>
         </form>
+
+        <Address className="mt-8 text-base leading-relaxed text-muted" linkClassName="font-semibold text-accent hover:underline" />
       </Reveal>
     </section>
   );

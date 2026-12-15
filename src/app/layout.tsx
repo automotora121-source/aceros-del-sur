@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { CSSProperties } from "react";
 import { Barlow_Condensed, Inter, Montserrat } from "next/font/google";
 import { site } from "@/config";
+import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const heading = Barlow_Condensed({
@@ -15,6 +16,7 @@ const brandFont = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
   weight: ["800"],
+  preload: false,
 });
 
 const body = Inter({
@@ -22,26 +24,27 @@ const body = Inter({
   subsets: ["latin"],
 });
 
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: site.meta.title,
   description: site.meta.description,
-  icons: site.brand.favicon ? { icon: site.brand.favicon } : undefined,
-  openGraph: {
-    title: site.meta.title,
-    description: site.meta.description,
-    type: "website",
-    locale: site.meta.lang,
-    images: site.brand.logo
-      ? [{ url: site.brand.logo.src, alt: site.brand.logo.alt }]
-      : undefined,
+  icons: {
+    icon: [
+      { url: "/icons/icon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
   },
-  robots: !site.seo.indexar
-    ? { index: false, follow: false, nocache: true }
-    : undefined,
+  robots: site.seo.indexar
+    ? { index: true, follow: true }
+    : { index: false, follow: false, nocache: true },
+  verification: googleVerification ? { google: googleVerification } : undefined,
 };
 
 export const viewport: Viewport = {
-  themeColor: site.theme.background,
+  themeColor: site.theme.accent,
   width: "device-width",
   initialScale: 1,
 };

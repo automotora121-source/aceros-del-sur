@@ -25,6 +25,14 @@ export const acerosDelSur: SiteConfig = {
       url: "https://www.facebook.com/p/Aceros-Delsur-61595125173896/",
     },
     location: "Trabajamos en todo Uruguay",
+    address: {
+      street: "Blvr. Artigas 13",
+      locality: "Barros Blancos",
+      region: "Canelones",
+      postalCode: "15500",
+      country: "UY",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Aceros+del+Sur+Metalúrgica+Blvr+Artigas+13+Barros+Blancos",
+    },
     phone: { display: "093 930 909", href: "tel:+59893930909" },
     email: {
       display: "acerosdelsur04@gmail.com",
@@ -35,11 +43,11 @@ export const acerosDelSur: SiteConfig = {
   meta: {
     title: "Aceros del Sur | Montajes y estructuras metálicas en Uruguay",
     description:
-      "Fabricación y montaje de estructuras metálicas, galpones, techos, tinglados y soluciones para industria, agro, logística y obra civil en todo Uruguay.",
+      "Fabricación y montaje de estructuras metálicas, galpones, techos, tinglados y soluciones para industria y obra civil en todo Uruguay.",
     lang: "es-UY",
   },
 
-  seo: { indexar: false },
+  seo: { indexar: false, url: "https://acerosdelsur.uy" },
 
   theme: {
     background: "#ffffff",
@@ -96,6 +104,7 @@ export const acerosDelSur: SiteConfig = {
     header: true,
     hero: true,
     marquee: true,
+    clients: true,
     categories: true,
     gallery: true,
     whyUs: true,
@@ -114,6 +123,22 @@ export const acerosDelSur: SiteConfig = {
     durationSeconds: 60,
   },
 
+  clients: {
+    title: "Empresas que confiaron en nosotros",
+    durationSeconds: 90,
+    items: [
+      // Gerdau: el PNG oficial mide 153×55; se muestra a 77×28 (2×) para que se vea nítido en retina.
+      { name: "Gerdau", visible: true, logo: { src: "/aceros-del-sur/clientes/gerdau.png", width: 77, height: 28 } },
+      // Nestlé: origen de baja resolución (112×109); se muestra chico para no pixelar.
+      { name: "Nestlé", visible: true, logo: { src: "/aceros-del-sur/clientes/nestle.png", width: 68, height: 70 } },
+      { name: "Bimbo", visible: true, logo: { src: "/aceros-del-sur/clientes/bimbo.png", width: 113, height: 61 } },
+      { name: "Disa", visible: true, logo: { src: "/aceros-del-sur/clientes/disa.png", width: 131, height: 53 } },
+      { name: "Indorama", visible: true, logo: { src: "/aceros-del-sur/clientes/indorama.png", width: 165, height: 42 } },
+      { name: "Asuan", visible: true, logo: { src: "/aceros-del-sur/clientes/asuan.png", width: 199, height: 34 } },
+      { name: "Molino Colonia", visible: false },
+    ],
+  },
+
   hero: {
     title: "Estructuras que impulsan",
     highlight: "grandes proyectos",
@@ -126,11 +151,11 @@ export const acerosDelSur: SiteConfig = {
       },
       {
         src: "/aceros-del-sur/aceros-instagram-15.webp",
-        alt: "Cubierta metálica de galpón industrial",
+        alt: "Techo curvo de galpón con franjas traslúcidas",
       },
       {
         src: "/aceros-del-sur/aceros-instagram-30.webp",
-        alt: "Estructuras metálicas en proceso de fabricación",
+        alt: "Escalera amarilla con jaula de protección en el taller",
       },
     ],
     intervalSeconds: 5,
@@ -171,7 +196,7 @@ export const acerosDelSur: SiteConfig = {
       name: service.title,
       description: service.summary,
       href: `/servicios/${service.slug}`,
-      image: service.images[0],
+      image: service.cardImage ?? service.intro.image,
     })),
   },
 
@@ -198,6 +223,7 @@ export const acerosDelSur: SiteConfig = {
       type: project.category,
       href: `/proyectos/${project.slug}`,
       image: project.coverImage,
+      position: project.coverPosition,
     })),
   },
 
@@ -268,7 +294,7 @@ export const acerosDelSur: SiteConfig = {
     text: "Escribinos y contanos qué necesitás. Te asesoramos para encontrar una solución adaptada a tu obra.",
     foto: {
       src: "/aceros-del-sur/aceros-instagram-15.webp",
-      alt: "Cubierta metálica de galpón industrial",
+      alt: "Techo curvo de galpón con franjas traslúcidas",
       position: "center",
     },
     form: {

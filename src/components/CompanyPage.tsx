@@ -1,23 +1,21 @@
-import Image from "next/image";
+import { Photo } from "./Photo";
 import { Reveal } from "./Reveal";
 
 const images = {
-  cover: { src: "/aceros-del-sur/aceros-instagram-30.webp", alt: "Estructuras metálicas en proceso de fabricación" },
-  about: { src: "/aceros-del-sur/aceros-instagram-15.webp", alt: "Cubierta metálica de galpón industrial" },
-  trajectory: { src: "/aceros-del-sur/aceros-instagram-08.webp", alt: "Fabricación de estructura metálica en taller" },
-  work: { src: "/aceros-del-sur/aceros-instagram-22.webp", alt: "Componentes metálicos para montaje" },
-  assembly: { src: "/aceros-del-sur/aceros-instagram-09.webp", alt: "Instalación metálica industrial" },
-  finished: { src: "/aceros-del-sur/aceros-instagram-01.webp", alt: "Techo y estructura metálica industrial" },
-  stripFabrication: { src: "/aceros-del-sur/aceros-instagram-11.webp", alt: "Piezas metálicas en fabricación" },
-  stripAssembly: { src: "/aceros-del-sur/aceros-instagram-13.webp", alt: "Solución metálica en proceso" },
-  stripFinished: { src: "/aceros-del-sur/aceros-instagram-16.webp", alt: "Estructura metálica de cubierta" },
+  cover: { src: "/aceros-del-sur/aceros-instagram-30.webp", alt: "Escalera amarilla con jaula de protección en el taller" },
+  about: { src: "/aceros-del-sur/aceros-instagram-15.webp", alt: "Techo curvo de galpón con franjas traslúcidas" },
+  trajectory: { src: "/aceros-del-sur/aceros-instagram-08.webp", alt: "Gran aro de chapa en armado dentro del taller" },
+  work: { src: "/aceros-del-sur/proyectos/gerdau/gerdau-04-interior.webp", alt: "Interior de un galpón con columnas azules y dos operarios trabajando" },
+  stripFabrication: { src: "/aceros-del-sur/aceros-instagram-11.webp", alt: "Puerta metálica con manijón de acero" },
+  stripAssembly: { src: "/aceros-del-sur/aceros-instagram-13.webp", alt: "Dos operarios en plataforma elevadora junto a una fachada de chapa al atardecer" },
+  stripFinished: { src: "/aceros-del-sur/aceros-instagram-16.webp", alt: "Edificio con revestimiento azul y una plataforma elevadora delante" },
 };
 
 export function CompanyPage() {
   return (
     <main>
       <section className="relative isolate min-h-[22rem] overflow-hidden bg-footer text-on-footer">
-        <Image src={images.cover.src} alt={images.cover.alt} fill sizes="100vw" className="-z-20 object-cover" priority />
+        <Photo hero src={images.cover.src} alt={images.cover.alt} className="-z-20 object-cover" />
         <div className="absolute inset-0 -z-10 bg-[#071a32]/85" />
         <div className="container-site flex min-h-[22rem] items-end py-14 md:py-20">
           <div className="max-w-3xl">
@@ -37,14 +35,14 @@ export function CompanyPage() {
           </div>
         </Reveal>
         <Reveal delay={100} className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-          <Image src={images.about.src} alt={images.about.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+          <Photo src={images.about.src} alt={images.about.alt} sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
         </Reveal>
       </section>
 
       <section className="bg-surface">
         <div className="container-site grid gap-10 py-16 md:grid-cols-[1.05fr_1fr] md:items-center md:gap-16 md:py-24">
           <Reveal className="relative order-2 aspect-[4/3] overflow-hidden rounded-2xl md:order-1">
-            <Image src={images.trajectory.src} alt={images.trajectory.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+            <Photo src={images.trajectory.src} alt={images.trajectory.alt} sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
           </Reveal>
           <Reveal delay={100} className="order-1 md:order-2">
             <h2 className="font-display text-4xl font-bold text-ink sm:text-5xl">Más de 15 años acompañando proyectos</h2>
@@ -67,7 +65,7 @@ export function CompanyPage() {
             </div>
           </Reveal>
           <Reveal delay={100} className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-            <Image src={images.work.src} alt={images.work.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+            <Photo src={images.work.src} alt={images.work.alt} sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
           </Reveal>
         </div>
       </section>
@@ -75,7 +73,7 @@ export function CompanyPage() {
       <section className="container-site grid gap-4 py-16 sm:grid-cols-3 md:py-24" aria-label="Fabricación, montaje y proyectos">
         {[images.stripFabrication, images.stripAssembly, images.stripFinished].map((image) => (
           <div key={image.src} className="relative aspect-[4/3] overflow-hidden rounded-xl">
-            <Image src={image.src} alt={image.alt} fill sizes="(min-width:640px) 33vw, 100vw" className="object-cover" />
+            <Photo src={image.src} alt={image.alt} sizes="(min-width:640px) 33vw, 100vw" className="object-cover" />
           </div>
         ))}
       </section>

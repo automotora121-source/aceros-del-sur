@@ -1,17 +1,16 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config";
+import { siteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
+  const sitemap = `${siteUrl}/sitemap.xml`;
+
   // Mientras seo.indexar sea false, se bloquea todo el sitio.
   if (!site.seo.indexar) {
-    return { rules: { userAgent: "*", disallow: "/" } };
+    return { rules: { userAgent: "*", disallow: "/" }, sitemap };
   }
 
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-  return {
-    rules: { userAgent: "*", allow: "/" },
-    sitemap: `${base}/sitemap.xml`,
-  };
+  return { rules: { userAgent: "*", allow: "/" }, sitemap };
 }

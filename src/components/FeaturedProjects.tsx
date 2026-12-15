@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Photo } from "./Photo";
 import { site } from "@/config";
 import { Reveal } from "./Reveal";
 
@@ -6,11 +6,11 @@ export function FeaturedProjects() {
   const content = site.featuredProjects;
   return (
     <section id="proyectos" className="relative isolate overflow-hidden bg-footer text-on-footer">
-      <Image
+      <Photo
         src={content.background.src}
         alt={content.background.alt}
-        fill
-        sizes="100vw"
+       
+       
         className="-z-20 object-cover object-center opacity-25"
       />
       <div className="absolute inset-0 -z-10 bg-[#071a32]/90" />
@@ -26,12 +26,14 @@ export function FeaturedProjects() {
             <Reveal as="li" delay={i * 80} key={item.name}>
               <a href={item.href} className="group block overflow-hidden rounded-2xl bg-white text-ink">
                 <div className="relative aspect-[4/3] overflow-hidden bg-surface-alt">
-                  <Image
+                  <Photo
+                    sizes="(min-width:768px) 33vw, 100vw"
                     src={item.image.src}
                     alt={item.image.alt}
-                    fill
-                    sizes="(min-width:768px) 33vw, 100vw"
+                   
+                   
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    style={{ objectPosition: item.position }}
                   />
                   <div className="absolute inset-0 bg-[#071a32]/35" />
                 </div>

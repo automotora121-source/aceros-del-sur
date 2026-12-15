@@ -7,6 +7,8 @@ export type Project = {
   summary: string;
   description: string;
   coverImage: Img;
+  /** object-position CSS de la portada (ej. "center 70%") */
+  coverPosition?: string;
   introTitle: string;
   introParagraphs: string[];
   introImage: Img;
@@ -14,111 +16,123 @@ export type Project = {
   workParagraphs: string[];
   workImage: Img;
   details: { label: string; value: string; icon: IconName }[];
-  scopeItems?: { title: string; description: string; icon: IconName }[];
+  scopeItems?: { title: string; description?: string; icon: IconName }[];
   gallery: Img[];
   metadata: { title: string; description: string };
 };
 
-const image = (src: string, alt: string): Img => ({ src, alt });
+const image = (src: string, alt: string, position?: string): Img => ({ src, alt, position });
 
 export const projects: Project[] = [
   {
-    slug: "montaje-estructura-industrial",
-    title: "Montaje de estructura industrial",
-    category: "Montaje metálico",
-    summary: "Referencia general de un montaje de estructura industrial.",
-    description: "Esta referencia muestra trabajos y soluciones vinculadas a estructuras metálicas industriales.",
-    coverImage: image("/aceros-del-sur/aceros-instagram-08.webp", "Fabricación de estructura metálica en taller"),
+    slug: "marquesina-asuan",
+    title: "Marquesina para Asuan",
+    category: "Montaje",
+    summary: "Montaje de una marquesina de estructura galvanizada y aluminio perforado azul en el edificio de Asuan.",
+    description: "Montaje de una marquesina de estructura galvanizada y aluminio perforado azul en el edificio de Asuan.",
+    coverImage: image("/aceros-del-sur/proyectos/asuan/asuan-01-portada.webp", "Marquesina de aluminio perforado azul sobre fachada vidriada"),
     introTitle: "Sobre el proyecto",
     introParagraphs: [
-      "Esta referencia corresponde a un trabajo vinculado a la fabricación y el montaje de una estructura metálica industrial.",
-      "Las imágenes permiten conocer parte del tipo de solución desarrollada, sin incorporar datos específicos que no están disponibles ni atribuir características que no fueron informadas.",
+      "Montamos la marquesina que define la fachada del edificio de Asuan, empresa dedicada a maquinaria para la industria alimenticia.",
+      "Trabajamos en altura, con plataforma elevadora, para darle al edificio un frente azul que envuelve el vidriado y resalta contra el cielo.",
     ],
-    introImage: image("/aceros-del-sur/aceros-instagram-30.webp", "Estructuras metálicas en proceso de fabricación"),
+    introImage: image("/aceros-del-sur/proyectos/asuan/asuan-02-fachada.webp", "Vista general de la marquesina en el edificio de Asuan"),
     workTitle: "El trabajo realizado",
     workParagraphs: [
-      "El trabajo se relaciona con la preparación de componentes metálicos y su aplicación en un montaje industrial.",
-      "El alcance concreto de cada obra se define según la información y las condiciones particulares del proyecto, coordinando las tareas necesarias para su ejecución.",
+      "La estructura es de acero galvanizado, elegido por su durabilidad a la intemperie. La montamos en ángulo sobre el frente vidriado y la continuamos en el lateral del edificio.",
+      "La revestimos con placas de aluminio perforado en color azul, que le dan identidad a la fachada y dejan pasar la luz.",
     ],
-    workImage: image("/aceros-del-sur/aceros-instagram-22.webp", "Componentes metálicos para montaje"),
+    workImage: image("/aceros-del-sur/proyectos/asuan/asuan-03-estructura.webp", "Estructura galvanizada de la marquesina durante el montaje"),
     details: [
-      { label: "Categoría", value: "Montaje metálico", icon: "hammer" },
-      { label: "Servicio", value: "Montajes industriales", icon: "factory" },
+      { label: "Cliente", value: "Asuan", icon: "factory" },
+      { label: "Ubicación", value: "Montevideo", icon: "compass" },
+      { label: "Tipo de trabajo", value: "Montaje", icon: "hammer" },
+      { label: "Estructura", value: "Acero galvanizado con placas de aluminio perforado", icon: "building" },
     ],
-    gallery: [
-      image("/aceros-del-sur/aceros-instagram-06.webp", "Trabajo metálico para montaje"),
-      image("/aceros-del-sur/aceros-instagram-07.webp", "Estructura metálica en proceso"),
-      image("/aceros-del-sur/aceros-instagram-09.webp", "Instalación metálica industrial"),
+    scopeItems: [
+      { title: "Montaje de la estructura galvanizada", icon: "hammer" },
+      { title: "Colocación de placas de aluminio perforado", icon: "ruler" },
+      { title: "Trabajo en altura con plataforma elevadora", icon: "shield" },
     ],
+    gallery: [],
     metadata: {
-      title: "Montaje de estructura industrial | Aceros del Sur",
-      description: "Referencia de trabajos de montaje y fabricación de estructuras metálicas industriales.",
+      title: "Marquesina para Asuan | Aceros del Sur",
+      description: "Montaje de una marquesina de estructura galvanizada y aluminio perforado azul en el edificio de Asuan.",
     },
   },
   {
-    slug: "galpon-metalico",
-    title: "Construcción de galpón metálico",
-    category: "Galpón y tinglado",
-    summary: "Referencia general de una solución de galpón metálico.",
-    description: "Esta referencia reúne imágenes relacionadas con cubiertas y estructuras para espacios productivos.",
-    coverImage: image("/aceros-del-sur/aceros-instagram-15.webp", "Cubierta metálica de galpón industrial"),
+    slug: "galpon-industrial-gerdau",
+    title: "Galpón industrial para Gerdau",
+    category: "Fabricación y montaje",
+    summary: "Fabricación y montaje de un galpón de alma llena en la planta de Gerdau en Montevideo.",
+    description: "Fabricación y montaje de un galpón de alma llena en la planta de Gerdau en Montevideo.",
+    coverImage: image("/aceros-del-sur/proyectos/gerdau/gerdau-01-portada.webp", "Estructura metálica azul en montaje en la planta de Gerdau"),
+    coverPosition: "center 92%",
     introTitle: "Sobre el proyecto",
     introParagraphs: [
-      "Esta referencia reúne imágenes relacionadas con la construcción de un galpón metálico y sus elementos de cubierta.",
-      "El tipo de solución se vincula con espacios productivos que requieren estructuras y cubiertas metálicas, adaptadas al uso previsto de cada obra.",
+      "Fabricamos y montamos este galpón dentro de una planta siderúrgica en Montevideo, rodeado de equipos industriales de gran porte.",
+      "Levantamos las columnas azules junto al muro de bloque y, con plataforma elevadora, fuimos sumando las vigas al lado de las instalaciones de la planta.",
     ],
-    introImage: image("/aceros-del-sur/aceros-instagram-01.webp", "Techo y estructura metálica industrial"),
+    introImage: image("/aceros-del-sur/proyectos/gerdau/gerdau-02-montaje.webp", "Columnas y vigas montadas sobre muro de bloque"),
     workTitle: "El trabajo realizado",
     workParagraphs: [
-      "Las imágenes muestran una cubierta y una estructura metálica asociadas a este tipo de obra.",
-      "La definición del alcance, los materiales y las condiciones de ejecución corresponde a la evaluación de cada proyecto, de acuerdo con la información disponible.",
+      "Resolvimos la estructura con pórticos de alma llena, que dejan el interior libre de columnas intermedias. Abulonamos las uniones y arriostramos techo y laterales para darle rigidez al conjunto.",
+      "El cerramiento combina una base de muro de bloque con chapa, y suma franjas traslúcidas para aprovechar la luz natural.",
     ],
-    workImage: image("/aceros-del-sur/aceros-instagram-16.webp", "Estructura metálica de cubierta"),
+    workImage: image("/aceros-del-sur/proyectos/gerdau/gerdau-03-techo.webp", "Detalle de vigas y arriostramientos del techo"),
     details: [
-      { label: "Categoría", value: "Galpón y tinglado", icon: "building" },
-      { label: "Servicio", value: "Estructuras y construcciones metálicas", icon: "shield" },
+      { label: "Cliente", value: "Gerdau", icon: "factory" },
+      { label: "Ubicación", value: "Montevideo", icon: "compass" },
+      { label: "Tipo de trabajo", value: "Fabricación y montaje", icon: "hammer" },
+      { label: "Estructura", value: "Galpón de alma llena", icon: "building" },
     ],
-    gallery: [
-      image("/aceros-del-sur/aceros-instagram-02.webp", "Estructura metálica en obra"),
-      image("/aceros-del-sur/aceros-instagram-03.webp", "Trabajo de construcción metálica"),
-      image("/aceros-del-sur/aceros-instagram-04.webp", "Componentes metálicos en taller"),
+    scopeItems: [
+      { title: "Fabricación de columnas y vigas de alma llena", icon: "ruler" },
+      { title: "Montaje de la estructura en planta", icon: "hammer" },
+      { title: "Arriostramientos de techo y laterales", icon: "shield" },
+      { title: "Cerramiento de chapa con franjas traslúcidas", icon: "home" },
     ],
+    gallery: [],
     metadata: {
-      title: "Construcción de galpón metálico | Aceros del Sur",
-      description: "Referencia de soluciones metálicas para galpones, tinglados y cubiertas.",
+      title: "Galpón industrial para Gerdau | Aceros del Sur",
+      description: "Fabricación y montaje de un galpón de alma llena en la planta de Gerdau en Montevideo.",
     },
   },
   {
-    slug: "techo-industrial",
-    title: "Instalación de techo industrial",
-    category: "Techo industrial",
-    summary: "Referencia general de una instalación de techo industrial.",
-    description: "Esta referencia muestra soluciones de cubiertas y estructuras metálicas para espacios industriales.",
-    coverImage: image("/aceros-del-sur/aceros-instagram-01.webp", "Techo y estructura metálica industrial"),
+    slug: "galpon-industrial-mercedes",
+    title: "Galpón industrial en Mercedes",
+    category: "Montaje de estructura y cubierta",
+    summary: "Montaje de la estructura y la cubierta de un galpón industrial de gran porte en Mercedes, Soriano.",
+    description: "Montamos este galpón industrial de gran porte en Mercedes, Soriano, desde la estructura hasta la cubierta.",
+    coverImage: image("/aceros-del-sur/proyectos/mercedes/mercedes-01-portada.jpg", "Dos grúas izando un pórtico del galpón"),
     introTitle: "Sobre el proyecto",
     introParagraphs: [
-      "Esta referencia muestra una solución de cubierta y estructura metálica para un espacio industrial.",
-      "El trabajo responde a la necesidad general de resolver un techo y sus elementos de soporte, considerando la relación entre la cubierta y la estructura.",
+      "Montamos este galpón industrial de gran porte en Mercedes, Soriano, desde la estructura hasta la cubierta, en un predio abierto rodeado de campo.",
+      "Izamos los pórticos de alma llena con dos grúas trabajando en conjunto y, sobre ellos, colocamos las correas y los arriostramientos del techo.",
     ],
-    introImage: image("/aceros-del-sur/aceros-instagram-15.webp", "Cubierta metálica de galpón industrial"),
-    workTitle: "El trabajo realizado",
+    introImage: image("/aceros-del-sur/proyectos/mercedes/mercedes-02-estructura.jpg", "Pórticos y correas del galpón durante el montaje"),
+    workTitle: "Una cubierta pensada para durar",
     workParagraphs: [
-      "Las fotografías muestran componentes de cubierta y estructuras metálicas vinculadas a este tipo de instalación.",
-      "El alcance final de una obra se determina según sus medidas, condiciones y necesidades particulares, sin trasladar conclusiones que no surgen de las imágenes disponibles.",
+      "Cerramos el galpón con cubierta de chapa, colocada sobre las correas y alineada a lo largo de toda la nave.",
+      "El resultado es un techo continuo y prolijo, que protege el espacio de trabajo y queda listo para el uso diario de la operación.",
     ],
-    workImage: image("/aceros-del-sur/aceros-instagram-09.webp", "Estructura metálica de cubierta"),
+    workImage: image("/aceros-del-sur/proyectos/mercedes/mercedes-03-cubierta.jpg", "Cubierta de chapa terminada con vista al campo", "center 72%"),
     details: [
-      { label: "Categoría", value: "Techo industrial", icon: "home" },
-      { label: "Servicio", value: "Estructuras y construcciones metálicas", icon: "ruler" },
+      { label: "Ubicación", value: "Mercedes, Soriano", icon: "compass" },
+      { label: "Tipo de trabajo", value: "Montaje de estructura y cubierta", icon: "hammer" },
+      { label: "Estructura", value: "Pórticos de alma llena", icon: "building" },
+      { label: "Cubierta", value: "Chapa", icon: "home" },
     ],
-    gallery: [
-      image("/aceros-del-sur/aceros-instagram-10.webp", "Trabajo de montaje metálico"),
-      image("/aceros-del-sur/aceros-instagram-11.webp", "Piezas metálicas en fabricación"),
-      image("/aceros-del-sur/aceros-instagram-12.webp", "Componentes metálicos en taller"),
+    scopeItems: [
+      { title: "Izaje de pórticos con dos grúas", icon: "truck" },
+      { title: "Montaje de pórticos de alma llena", icon: "hammer" },
+      { title: "Colocación de correas y arriostramientos", icon: "shield" },
+      { title: "Cubierta de chapa", icon: "home" },
     ],
+    gallery: [],
     metadata: {
-      title: "Instalación de techo industrial | Aceros del Sur",
-      description: "Referencia de instalación y fabricación de soluciones para techos industriales.",
+      title: "Galpón industrial en Mercedes | Aceros del Sur",
+      description: "Montaje de la estructura y la cubierta de un galpón industrial de gran porte en Mercedes, Soriano.",
     },
   },
 ];

@@ -6,18 +6,20 @@ export type Service = {
   summary: string;
   description: string;
   intro: { paragraphs: string[]; image: Img };
+  /** Foto de la tarjeta de la home; si falta, se usa la principal */
+  cardImage?: Img;
   included: { title: string; description: string; icon: IconName }[];
   sectors: string[];
-  editorial: { title: string; paragraphs: string[]; image: Img };
-  images: Img[];
+  editorial: { title: string; paragraphs: string[]; image?: Img };
   metadata: { title: string; description: string };
 };
 
-const image = (src: string, alt: string): Img => ({ src, alt });
+const image = (src: string, alt: string, position?: string): Img => ({ src, alt, position });
 
 export const services: Service[] = [
   {
     slug: "estructuras-construcciones-metalicas",
+    cardImage: image("/aceros-del-sur/aceros-instagram-16.webp", "Edificio con revestimiento azul y una plataforma elevadora delante"),
     title: "Estructuras y construcciones metálicas",
     summary: "Fabricación de estructuras metálicas para proyectos de pequeño, mediano y gran porte.",
     description: "Fabricación de estructuras metálicas para proyectos de pequeño, mediano y gran porte.",
@@ -26,7 +28,7 @@ export const services: Service[] = [
         "Cada estructura parte de las dimensiones, el uso y las condiciones particulares de la obra.",
         "Aceros del Sur desarrolla soluciones para galpones, tinglados, techos, ampliaciones y refuerzos, acompañando las necesidades concretas de cada proyecto.",
       ],
-      image: image("/aceros-del-sur/aceros-instagram-15.webp", "Cubierta metálica de galpón industrial"),
+      image: image("/aceros-del-sur/servicios/4-Galpon-claro.jpg", "Estructura lateral de un galpón con cerramiento de chapa en colocación", "center 30%"),
     },
     included: [
       { title: "Galpones", description: "Estructuras para espacios productivos y de almacenamiento.", icon: "shield" },
@@ -43,16 +45,8 @@ export const services: Service[] = [
         "El alcance del trabajo se define a partir de las dimensiones, el uso previsto y las condiciones particulares del proyecto.",
         "La fabricación y el montaje se coordinan de acuerdo con la información disponible y con las necesidades de la obra, para que cada etapa mantenga un alcance claro.",
       ],
-      image: image("/aceros-del-sur/aceros-instagram-01.webp", "Techo y estructura metálica industrial"),
+      image: image("/aceros-del-sur/aceros-instagram-01.webp", "Cubierta de chapa a medio colocar sobre paredes de ladrillo"),
     },
-    images: [
-      image("/aceros-del-sur/aceros-instagram-16.webp", "Estructura metálica de cubierta"),
-      image("/aceros-del-sur/aceros-instagram-03.webp", "Trabajo de construcción metálica"),
-      image("/aceros-del-sur/aceros-instagram-04.webp", "Componentes metálicos en taller"),
-      image("/aceros-del-sur/aceros-instagram-05.webp", "Piezas metálicas para construcción"),
-      image("/aceros-del-sur/aceros-instagram-07.webp", "Estructura metálica en proceso"),
-      image("/aceros-del-sur/aceros-instagram-09.webp", "Instalación metálica industrial"),
-    ],
     metadata: {
       title: "Estructuras y construcciones metálicas | Aceros del Sur",
       description: "Estructuras metálicas, galpones, tinglados, techos y soluciones para obra civil.",
@@ -68,7 +62,7 @@ export const services: Service[] = [
         "Los montajes industriales requieren considerar las condiciones del lugar, la coordinación de las tareas y el alcance particular de cada obra.",
         "Aceros del Sur trabaja en montajes de estructuras, cañería industrial e instalaciones metálicas para plantas, depósitos y espacios productivos.",
       ],
-      image: image("/aceros-del-sur/aceros-instagram-30.webp", "Estructuras metálicas en proceso de fabricación"),
+      image: image("/aceros-del-sur/servicios/5-Estructura-verde.jpg", "Vigas reticuladas verdes con correas montadas junto a un galpón"),
     },
     included: [
       { title: "Montaje de estructuras", description: "Ejecución y coordinación de estructuras en obra.", icon: "hammer" },
@@ -85,16 +79,8 @@ export const services: Service[] = [
         "El montaje se organiza según las condiciones del lugar, la información disponible y la secuencia de trabajo definida para cada proyecto.",
         "Las adaptaciones y ampliaciones se evalúan en función de la instalación existente y del alcance que se busca resolver, contemplando la continuidad del trabajo en obra.",
       ],
-      image: image("/aceros-del-sur/aceros-instagram-22.webp", "Componentes metálicos para montaje"),
+      image: image("/aceros-del-sur/aceros-instagram-14.webp", "Dos operarios en plataforma elevadora junto a una fachada de chapa al atardecer", "center 15%"),
     },
-    images: [
-      image("/aceros-del-sur/aceros-instagram-04.webp", "Componentes metálicos en taller"),
-      image("/aceros-del-sur/aceros-instagram-07.webp", "Estructura metálica en proceso"),
-      image("/aceros-del-sur/aceros-instagram-09.webp", "Instalación metálica industrial"),
-      image("/aceros-del-sur/aceros-instagram-10.webp", "Trabajo de montaje metálico"),
-      image("/aceros-del-sur/aceros-instagram-12.webp", "Componentes metálicos en taller"),
-      image("/aceros-del-sur/aceros-instagram-13.webp", "Solución metálica en proceso"),
-    ],
     metadata: {
       title: "Montajes industriales | Aceros del Sur",
       description: "Montajes metálicos, cañería industrial e instalaciones a medida en Uruguay.",
@@ -110,7 +96,7 @@ export const services: Service[] = [
         "La fabricación a medida permite resolver piezas, componentes y soluciones especiales que no parten de un modelo estándar.",
         "Aceros del Sur puede trabajar a partir de planos definidos o de una necesidad inicial que requiera evaluación.",
       ],
-      image: image("/aceros-del-sur/aceros-instagram-04.webp", "Componentes metálicos en taller"),
+      image: image("/aceros-del-sur/aceros-instagram-08.webp", "Gran aro de chapa en armado dentro del taller"),
     },
     included: [
       { title: "Fabricación según planos", description: "Desarrollo a partir de documentación definida.", icon: "ruler" },
@@ -127,16 +113,8 @@ export const services: Service[] = [
         "Los planos, las medidas y la información disponible permiten definir el alcance de cada pieza o componente.",
         "Cuando el proyecto parte de una necesidad particular, el primer paso es comprender qué debe resolver la fabricación y qué información hace falta para avanzar.",
       ],
-      image: image("/aceros-del-sur/aceros-instagram-30.webp", "Estructuras metálicas en fabricación"),
+      image: image("/aceros-del-sur/aceros-instagram-03.webp", "Calentamiento con soplete de una pieza curva sujeta con prensas"),
     },
-    images: [
-      image("/aceros-del-sur/aceros-instagram-17.webp", "Trabajo metálico en instalación existente"),
-      image("/aceros-del-sur/aceros-instagram-12.webp", "Componentes metálicos en taller"),
-      image("/aceros-del-sur/aceros-instagram-13.webp", "Solución metálica en proceso"),
-      image("/aceros-del-sur/aceros-instagram-14.webp", "Trabajo de fabricación metálica"),
-      image("/aceros-del-sur/aceros-instagram-18.webp", "Trabajo metálico en taller"),
-      image("/aceros-del-sur/aceros-instagram-20.webp", "Intervención sobre instalación metálica"),
-    ],
     metadata: {
       title: "Fabricación a medida | Aceros del Sur",
       description: "Fabricación de piezas, componentes y soluciones metálicas especiales según cada proyecto.",
@@ -144,6 +122,7 @@ export const services: Service[] = [
   },
   {
     slug: "mantenimiento-industrial",
+    cardImage: image("/aceros-del-sur/aceros-instagram-14.webp", "Dos operarios en plataforma elevadora junto a una fachada de chapa al atardecer", "center 14%"),
     title: "Mantenimiento industrial",
     summary: "Reparación, modificación y mantenimiento de estructuras e instalaciones metálicas existentes.",
     description: "Reparación, modificación y mantenimiento de estructuras e instalaciones metálicas existentes.",
@@ -152,7 +131,7 @@ export const services: Service[] = [
         "El mantenimiento industrial comienza con una evaluación del estado de las estructuras o instalaciones existentes.",
         "A partir de esa revisión se define una intervención adecuada para resolver reparaciones, refuerzos, modificaciones o necesidades de mantenimiento.",
       ],
-      image: image("/aceros-del-sur/aceros-instagram-17.webp", "Trabajo metálico en instalación existente"),
+      image: image("/aceros-del-sur/servicios/soldadura-brida.webp", "Cordón de soldadura entre un caño y una brida", "center 20%"),
     },
     included: [
       { title: "Reparaciones", description: "Intervenciones sobre estructuras e instalaciones existentes.", icon: "wrench" },
@@ -169,17 +148,7 @@ export const services: Service[] = [
         "Cada instalación tiene un estado, un uso y unas condiciones particulares que deben ser consideradas antes de intervenir.",
         "Las reparaciones, modificaciones y refuerzos se plantean según la necesidad concreta y el alcance posible del trabajo, priorizando una intervención acorde a la instalación.",
       ],
-      image: image("/aceros-del-sur/aceros-instagram-01.webp", "Estructura metálica industrial"),
     },
-    images: [
-      image("/aceros-del-sur/aceros-instagram-05.webp", "Piezas metálicas para construcción"),
-      image("/aceros-del-sur/aceros-instagram-19.webp", "Trabajo de reparación metálica"),
-      image("/aceros-del-sur/aceros-instagram-20.webp", "Intervención sobre instalación metálica"),
-      image("/aceros-del-sur/aceros-instagram-21.webp", "Trabajo de soldadura industrial"),
-      image("/aceros-del-sur/aceros-instagram-23.webp", "Mantenimiento de estructura metálica"),
-      image("/aceros-del-sur/aceros-instagram-25.webp", "Trabajo de mantenimiento metálico"),
-      image("/aceros-del-sur/aceros-instagram-26.webp", "Estructura metálica en intervención"),
-    ],
     metadata: {
       title: "Mantenimiento industrial | Aceros del Sur",
       description: "Reparaciones, refuerzos, modificaciones, herrería y soldadura para instalaciones existentes.",

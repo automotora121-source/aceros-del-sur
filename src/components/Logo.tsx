@@ -29,9 +29,9 @@ export function Logo({
           src={brand.logo.src}
           alt={brand.logo.alt}
           width={96}
-          height={96}
-          priority={priority}
-          className={`shrink-0 transition-[width,height] duration-300 ${large ? "h-16 w-16" : compact ? "h-9 w-9" : "h-11 w-11"}`}
+          height={90}
+          loading={priority ? "eager" : "lazy"}
+          className={`shrink-0 object-contain transition-[width,height] duration-300 ${large ? "h-16 w-16" : compact ? "h-9 w-9" : "h-11 w-11"}`}
         />
       )}
       <span className="flex flex-col items-start leading-none">

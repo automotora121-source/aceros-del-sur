@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Photo } from "./Photo";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/config";
 import { waLink } from "@/lib/whatsapp";
@@ -14,6 +14,12 @@ export function Hero() {
   const [reduced, setReduced] = useState(() =>
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
+  // Las demás fotos se montan después, para no competir con la primera
+  const [preload, setPreload] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setPreload(true), 3500);
+    return () => clearTimeout(t);
+  }, []);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const multiple = fotos.length > 1 && !reduced;
   const ms = (hero.intervalSeconds ?? 5) * 1000;
@@ -56,15 +62,13 @@ export function Hero() {
       <div className="absolute inset-0 -z-20">
         {(reduced ? fotos.slice(0, 1) : fotos).map((f, i) => {
           const on = i === active;
+          if (i > 0 && !preload && !on) return null;
           return (
-            <Image
+            <Photo
               key={f.src}
               src={f.src}
               alt={f.alt}
-              fill
-              sizes="100vw"
-              priority={i === 0}
-              loading={i === 0 ? "eager" : "lazy"}
+              hero={i === 0}
               style={{ objectPosition: f.position }}
               className={`object-cover ${
                 on

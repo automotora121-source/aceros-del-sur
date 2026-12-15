@@ -1,4 +1,5 @@
 import { site } from "@/config";
+import { Address } from "./Address";
 import { Icon } from "./Icons";
 import { Logo } from "./Logo";
 import { waLink } from "@/lib/whatsapp";
@@ -42,7 +43,7 @@ export function Footer() {
           </div>
 
           <div className="md:justify-self-end md:text-left">
-            <h3 className={title}>{footer.contactTitle}</h3>
+            <h2 className={title}>{footer.contactTitle}</h2>
             <div className="mt-3 flex flex-wrap justify-center gap-3 md:justify-start">
               <SocialIcon
                 icon="whatsapp"
@@ -77,6 +78,7 @@ export function Footer() {
                   {brand.email.display}
                 </a>
               )}
+              <Address className="pt-2 leading-relaxed" linkClassName="font-semibold text-accent-light hover:underline" />
             </div>
           </div>
         </div>

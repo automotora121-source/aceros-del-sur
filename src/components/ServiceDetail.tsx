@@ -1,7 +1,6 @@
-import Image from "next/image";
+import { Photo } from "./Photo";
 import type { Service } from "@/data/services";
 import { Icon } from "./Icons";
-import { ServiceGallery } from "./ServiceGallery";
 
 export function ServiceDetail({ service }: { service: Service }) {
   return (
@@ -13,7 +12,7 @@ export function ServiceDetail({ service }: { service: Service }) {
           <div className="mt-7 space-y-5 text-lg leading-relaxed text-on-footer-muted">{service.intro.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
         </div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-          <Image src={service.intro.image.src} alt={service.intro.image.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" priority />
+          <Photo hero src={service.intro.image.src} alt={service.intro.image.alt} sizes="(min-width:768px) 50vw, 100vw" className="object-cover" style={{ objectPosition: service.intro.image.position }} />
         </div>
         </div>
       </section>
@@ -34,16 +33,14 @@ export function ServiceDetail({ service }: { service: Service }) {
       </section>
 
       <section className="bg-bg text-ink">
-        <div className="container-site grid gap-10 py-16 md:grid-cols-[1fr_1.05fr] md:items-center md:gap-16 md:py-24">
-          <div>
+        <div className={`container-site grid gap-10 py-16 md:items-center md:gap-16 md:py-24 ${service.editorial.image ? "md:grid-cols-[1fr_1.05fr]" : ""}`}>
+          <div className={service.editorial.image ? undefined : "max-w-3xl"}>
             <h2 className="font-display text-4xl font-bold leading-[0.95] sm:text-5xl">{service.editorial.title}</h2>
               <div className="mt-6 space-y-5 text-lg leading-relaxed text-muted">{service.editorial.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl"><Image src={service.editorial.image.src} alt={service.editorial.image.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" /></div>
+          {service.editorial.image && <div className="relative aspect-[4/3] overflow-hidden rounded-2xl"><Photo src={service.editorial.image.src} alt={service.editorial.image.alt} sizes="(min-width:768px) 50vw, 100vw" className="object-cover" style={{ objectPosition: service.editorial.image.position }} /></div>}
         </div>
       </section>
-
-      <ServiceGallery images={service.images} />
     </main>
   );
 }
