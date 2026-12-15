@@ -218,7 +218,7 @@ export const acerosDelSur: SiteConfig = {
       src: "/aceros-del-sur/aceros-instagram-01.webp",
       alt: "Estructura metálica y cubierta industrial en obra",
     },
-    items: projects.map((project) => ({
+    items: projects.slice(0, 3).map((project) => ({
       name: project.title,
       type: project.category,
       href: `/proyectos/${project.slug}`,

@@ -1,25 +1,38 @@
 import Link from "next/link";
 import { Photo } from "./Photo";
 import { Reveal } from "./Reveal";
-import type { Project } from "@/data/projects";
+import { projectsPath, type Project } from "@/data/projects";
 
-export function ProjectsList({ projects, title, intro }: { projects: Project[]; title: string; intro: string }) {
+function Pagination({ page, totalPages }: { page: number; totalPages: number }) {
+  const item = "inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-line px-4 font-semibold text-ink transition-colors hover:border-accent hover:text-accent";
   return (
-    <section className="bg-footer text-on-footer">
+    <nav aria-label="Paginación de proyectos" className="mt-12 flex flex-wrap items-center justify-center gap-2">
+      {page > 1 && <Link href={projectsPath(page - 1)} rel="prev" className={item}>Anterior</Link>}
+      {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => n === page
+        ? <span key={n} aria-current="page" className="inline-flex h-11 min-w-11 items-center justify-center rounded-full bg-accent px-4 font-semibold text-on-accent">{n}</span>
+        : <Link key={n} href={projectsPath(n)} aria-label={`Página ${n}`} className={item}>{n}</Link>)}
+      {page < totalPages && <Link href={projectsPath(page + 1)} rel="next" className={item}>Siguiente</Link>}
+    </nav>
+  );
+}
+
+export function ProjectsList({ projects, title, intro, page, totalPages }: { projects: Project[]; title: string; intro: string; page: number; totalPages: number }) {
+  return (
+    <section className="bg-surface text-ink">
       <div className="container-site py-16 md:py-24">
         <div className="max-w-3xl">
           <h1 className="font-display text-5xl font-bold leading-[0.9] sm:text-7xl">{title}</h1>
-          <p className="mt-6 text-lg leading-relaxed text-on-footer-muted">{intro}</p>
+          <p className="mt-6 text-lg leading-relaxed text-muted">{intro}</p>
         </div>
-        <ul className="mt-12 grid gap-6 md:grid-cols-2">
+        <ul className="mt-12 grid gap-6">
           {projects.map((project, i) => {
             const location = project.details.find((detail) => detail.label === "Ubicación")?.value;
             return (
-              <Reveal as="li" delay={(i % 2) * 80} key={project.slug}>
-                <Link href={`/proyectos/${project.slug}`} className="group block overflow-hidden rounded-2xl bg-white text-ink">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-surface-alt">
+              <Reveal as="li" delay={i * 60} key={project.slug}>
+                <Link href={`/proyectos/${project.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white text-ink shadow-[0_4px_20px_rgba(16,24,32,0.08)] transition-shadow hover:shadow-[0_8px_28px_rgba(16,24,32,0.14)] md:flex-row">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-surface-alt md:aspect-auto md:min-h-72 md:w-[40%] md:shrink-0">
                     <Photo
-                      sizes="(min-width:768px) 50vw, 100vw"
+                      sizes="(min-width:768px) 40vw, 100vw"
                       src={project.coverImage.src}
                       alt={project.coverImage.alt}
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -27,17 +40,19 @@ export function ProjectsList({ projects, title, intro }: { projects: Project[]; 
                     />
                     <div className="absolute inset-0 bg-[#071a32]/35" />
                   </div>
-                  <div className="p-5">
+                  <div className="flex flex-col justify-center p-6 md:p-10">
                     <p className="text-xs font-bold uppercase tracking-wider text-accent">{project.category}</p>
-                    <h2 className="mt-2 font-display text-2xl font-bold">{project.title}</h2>
+                    <h2 className="mt-2 font-display text-3xl font-bold">{project.title}</h2>
                     {location && <p className="mt-1 text-muted">{location}</p>}
-                    <span className="mt-4 inline-flex font-semibold text-accent">Ver proyecto →</span>
+                    <p className="mt-4 leading-relaxed text-muted">{project.summary}</p>
+                    <span className="mt-5 inline-flex font-semibold text-accent">Ver proyecto →</span>
                   </div>
                 </Link>
               </Reveal>
             );
           })}
         </ul>
+        {totalPages > 1 && <Pagination page={page} totalPages={totalPages} />}
       </div>
     </section>
   );

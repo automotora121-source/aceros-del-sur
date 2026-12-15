@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { site } from "@/config";
 import { Address } from "./Address";
 import { Icon } from "./Icons";
@@ -41,12 +40,6 @@ export function Footer() {
             <p className="mt-3 max-w-xs text-sm leading-relaxed">
               {footer.text}
             </p>
-            <nav aria-label="Secciones" className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm font-medium md:justify-start">
-              <Link className="transition-colors hover:text-accent-light" href="/#servicios">{site.nav.servicios}</Link>
-              <Link className="transition-colors hover:text-accent-light" href="/proyectos">{site.nav.trabajos}</Link>
-              <Link className="transition-colors hover:text-accent-light" href="/empresa">{site.nav.nosotros}</Link>
-              <Link className="transition-colors hover:text-accent-light" href="/#contacto">{site.nav.contacto}</Link>
-            </nav>
           </div>
 
           <div className="md:justify-self-end md:text-left">

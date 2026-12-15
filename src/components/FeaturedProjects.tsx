@@ -22,13 +22,13 @@ export function FeaturedProjects() {
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-on-footer-muted">{content.intro}</p>
         </div>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid gap-4 md:grid-cols-3">
           {content.items.map((item, i) => (
             <Reveal as="li" delay={i * 80} key={item.name}>
-              <a href={item.href} className="group block overflow-hidden rounded-2xl bg-white text-ink">
+              <a href={item.href} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white text-ink">
                 <div className="relative aspect-[4/3] overflow-hidden bg-surface-alt">
                   <Photo
-                    sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"
+                    sizes="(min-width:768px) 33vw, 100vw"
                     src={item.image.src}
                     alt={item.image.alt}
                    
@@ -38,16 +38,16 @@ export function FeaturedProjects() {
                   />
                   <div className="absolute inset-0 bg-[#071a32]/35" />
                 </div>
-                <div className="p-5">
+                <div className="flex flex-1 flex-col p-5">
                   <p className="text-xs font-bold uppercase tracking-wider text-accent">{item.type}</p>
                   <h3 className="mt-2 font-display text-2xl font-bold">{item.name}</h3>
-                  <span className="mt-4 inline-flex font-semibold text-accent">Ver proyecto →</span>
+                  <span className="mt-auto inline-flex pt-4 font-semibold text-accent">Ver proyecto →</span>
                 </div>
               </a>
             </Reveal>
           ))}
         </ul>
-        <div className="mt-10">
+        <div className="mt-10 flex justify-center">
           <Link href="/proyectos" className="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 font-semibold text-on-accent transition-colors hover:bg-accent-hover">
             Ver todos los proyectos
           </Link>

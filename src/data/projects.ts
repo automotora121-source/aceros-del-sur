@@ -176,4 +176,8 @@ export const projects: Project[] = [
   },
 ];
 
+export const PROJECTS_PER_PAGE = 6;
+export const projectPageCount = () => Math.max(1, Math.ceil(projects.length / PROJECTS_PER_PAGE));
+export const projectsPath = (page: number) => (page <= 1 ? "/proyectos" : `/proyectos/pagina/${page}`);
+
 export const getProject = (slug: string) => projects.find((project) => project.slug === slug);
