@@ -10,17 +10,19 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || site.seo.url).replac
  * así que cada una tiene que declarar todos los campos.
  * Las imágenes de public/og/ se generan con scripts/make-og.mjs.
  */
-export function pageMetadata({ title, description, path, image, type = "website" }: {
+export function pageMetadata({ title, description, path, image, type = "website", keywords }: {
   title: string;
   description: string;
   path: string;
   image: Img;
   type?: "website" | "article";
+  keywords?: string[];
 }): Metadata {
   const images = [{ url: image.src, alt: image.alt, width: 1200, height: 630 }];
   return {
     title,
     description,
+    ...(keywords && { keywords }),
     alternates: { canonical: path },
     openGraph: { title, description, url: path, type, siteName: site.brand.name, locale: site.meta.lang.replace("-", "_"), images },
     twitter: { card: "summary_large_image", title, description, images },

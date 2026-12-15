@@ -5,13 +5,15 @@ export type Service = {
   title: string;
   summary: string;
   description: string;
+  /** Línea destacada bajo el título (opcional) */
+  subtitle?: string;
   intro: { paragraphs: string[]; image: Img };
   /** Foto de la tarjeta de la home; si falta, se usa la principal */
   cardImage?: Img;
   included: { title: string; description: string; icon: IconName }[];
   sectors: string[];
   editorial: { title: string; paragraphs: string[]; image?: Img };
-  metadata: { title: string; description: string };
+  metadata: { title: string; description: string; keywords?: string[] };
 };
 
 const image = (src: string, alt: string, position?: string): Img => ({ src, alt, position });
@@ -19,16 +21,16 @@ const image = (src: string, alt: string, position?: string): Img => ({ src, alt,
 export const services: Service[] = [
   {
     slug: "estructuras-construcciones-metalicas",
-    cardImage: image("/aceros-del-sur/aceros-instagram-16.webp", "Edificio con revestimiento azul y una plataforma elevadora delante"),
+    cardImage: image("/aceros-del-sur/servicios/4-Galpon-claro.jpg", "Estructura lateral de un galpón con cerramiento de chapa en colocación", "center 30%"),
     title: "Estructuras y construcciones metálicas",
-    summary: "Fabricación de estructuras metálicas para proyectos de pequeño, mediano y gran porte.",
-    description: "Fabricación de estructuras metálicas para proyectos de pequeño, mediano y gran porte.",
+    summary: "Estructuras livianas reticuladas galvanizadas para techos y galpones, y naves industriales de alma llena de gran porte.",
+    description: "Estructuras livianas reticuladas galvanizadas para techos y galpones, y naves industriales de alma llena de gran porte.",
     intro: {
       paragraphs: [
-        "Cada estructura parte de las dimensiones, el uso y las condiciones particulares de la obra.",
-        "Aceros del Sur desarrolla soluciones para galpones, tinglados, techos, ampliaciones y refuerzos, acompañando las necesidades concretas de cada proyecto.",
+        "Estructuras livianas: fabricamos estructuras reticuladas galvanizadas para techos y galpones, livianas y resistentes, pensadas para cubrir grandes luces con una estructura prolija y duradera.",
+        "Cada estructura parte de las dimensiones, el uso y las condiciones particulares de la obra, acompañando las necesidades concretas de cada proyecto.",
       ],
-      image: image("/aceros-del-sur/servicios/4-Galpon-claro.jpg", "Estructura lateral de un galpón con cerramiento de chapa en colocación", "center 30%"),
+      image: image("/aceros-del-sur/servicios/estructuras-reticulado.webp", "Vigas reticuladas galvanizadas de un techo vistas desde abajo, con el cielo de fondo", "center 40%"),
     },
     included: [
       { title: "Galpones", description: "Estructuras para espacios productivos y de almacenamiento.", icon: "shield" },
@@ -40,16 +42,17 @@ export const services: Service[] = [
     ],
     sectors: ["Agroindustria", "Logística y comercio", "Construcción", "Arquitectura e ingeniería"],
     editorial: {
-      title: "Una estructura pensada para cada obra",
+      title: "Naves industriales de alma llena de gran porte",
       paragraphs: [
-        "El alcance del trabajo se define a partir de las dimensiones, el uso previsto y las condiciones particulares del proyecto.",
+        "Fabricamos y montamos naves industriales de gran porte con pórticos de alma llena, izados con grúas en obra.",
         "La fabricación y el montaje se coordinan de acuerdo con la información disponible y con las necesidades de la obra, para que cada etapa mantenga un alcance claro.",
       ],
-      image: image("/aceros-del-sur/aceros-instagram-01.webp", "Cubierta de chapa a medio colocar sobre paredes de ladrillo"),
+      image: image("/aceros-del-sur/servicios/mercedes-03-galpon.webp", "Nave industrial de gran porte con pórticos de alma llena y cubierta traslúcida en construcción"),
     },
     metadata: {
       title: "Estructuras y construcciones metálicas | Aceros del Sur",
-      description: "Estructuras metálicas, galpones, tinglados, techos y soluciones para obra civil.",
+      description: "Estructuras livianas reticuladas galvanizadas, naves industriales de gran porte, galpones, tinglados, techos y soluciones para obra civil.",
+      keywords: ["estructuras livianas", "naves industriales de gran porte", "estructuras reticuladas galvanizadas", "galpones", "estructuras metálicas"],
     },
   },
   {
@@ -94,9 +97,9 @@ export const services: Service[] = [
     intro: {
       paragraphs: [
         "La fabricación a medida permite resolver piezas, componentes y soluciones especiales que no parten de un modelo estándar.",
-        "Aceros del Sur puede trabajar a partir de planos definidos o de una necesidad inicial que requiera evaluación.",
+        "Aceros del Sur puede trabajar a partir de planos definidos o de una necesidad inicial que requiera evaluación, y fabrica cañería en acero al carbono e inoxidable, con serpentines y bridas.",
       ],
-      image: image("/aceros-del-sur/aceros-instagram-08.webp", "Gran aro de chapa en armado dentro del taller"),
+      image: image("/aceros-del-sur/servicios/fabricacion-serpentin-01.webp", "Serpentín de caños de acero con curvas soldadas, en armado sobre la mesa del taller"),
     },
     included: [
       { title: "Fabricación según planos", description: "Desarrollo a partir de documentación definida.", icon: "ruler" },
@@ -104,7 +107,7 @@ export const services: Service[] = [
       { title: "Componentes metálicos", description: "Fabricación de componentes para distintos proyectos.", icon: "building" },
       { title: "Soluciones personalizadas", description: "Alternativas desarrolladas según cada encargo.", icon: "star" },
       { title: "Arquitectura e ingeniería", description: "Trabajos coordinados con la documentación disponible.", icon: "compass" },
-      { title: "Adaptaciones", description: "Modificaciones según medidas y condiciones particulares.", icon: "arrows" },
+      { title: "Cañería en acero al carbono e inoxidable", description: "Fabricación y soldadura de cañería industrial, serpentines y bridas.", icon: "settings" },
     ],
     sectors: ["Construcción", "Arquitectura e ingeniería", "Agroindustria", "Logística y comercio"],
     editorial: {
@@ -113,17 +116,19 @@ export const services: Service[] = [
         "Los planos, las medidas y la información disponible permiten definir el alcance de cada pieza o componente.",
         "Cuando el proyecto parte de una necesidad particular, el primer paso es comprender qué debe resolver la fabricación y qué información hace falta para avanzar.",
       ],
-      image: image("/aceros-del-sur/aceros-instagram-03.webp", "Calentamiento con soplete de una pieza curva sujeta con prensas"),
+      image: image("/aceros-del-sur/servicios/soldadura-brida-02.webp", "Cordón de soldadura con colores de temple entre un caño y una brida de acero"),
     },
     metadata: {
       title: "Fabricación a medida | Aceros del Sur",
-      description: "Fabricación de piezas, componentes y soluciones metálicas especiales según cada proyecto.",
+      description: "Fabricación de piezas, componentes y cañería en acero al carbono e inoxidable (serpentines y bridas) según cada proyecto.",
+      keywords: ["cañería acero inoxidable", "cañería acero al carbono", "serpentines", "bridas", "fabricación a medida"],
     },
   },
   {
     slug: "mantenimiento-industrial",
-    cardImage: image("/aceros-del-sur/aceros-instagram-14.webp", "Dos operarios en plataforma elevadora junto a una fachada de chapa al atardecer", "center 14%"),
+    cardImage: image("/aceros-del-sur/aceros-instagram-03.webp", "Calentamiento con soplete de una pieza curva sujeta con prensas"),
     title: "Mantenimiento industrial",
+    subtitle: "Mantenimiento en plantas industriales y mecánica industrial",
     summary: "Reparación, modificación y mantenimiento de estructuras e instalaciones metálicas existentes.",
     description: "Reparación, modificación y mantenimiento de estructuras e instalaciones metálicas existentes.",
     intro: {
@@ -148,10 +153,12 @@ export const services: Service[] = [
         "Cada instalación tiene un estado, un uso y unas condiciones particulares que deben ser consideradas antes de intervenir.",
         "Las reparaciones, modificaciones y refuerzos se plantean según la necesidad concreta y el alcance posible del trabajo, priorizando una intervención acorde a la instalación.",
       ],
+      image: image("/aceros-del-sur/servicios/soldadura-brida-01.webp", "Soldadura de color azul y violeta alrededor de la base de un caño sobre una brida"),
     },
     metadata: {
       title: "Mantenimiento industrial | Aceros del Sur",
-      description: "Reparaciones, refuerzos, modificaciones, herrería y soldadura para instalaciones existentes.",
+      description: "Mantenimiento industrial en plantas y mecánica industrial: reparaciones, refuerzos, modificaciones, herrería y soldadura.",
+      keywords: ["mantenimiento industrial", "mecánica industrial", "mantenimiento en plantas industriales", "soldadura"],
     },
   },
 ];

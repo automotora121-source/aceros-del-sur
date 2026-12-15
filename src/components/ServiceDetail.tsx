@@ -9,6 +9,7 @@ export function ServiceDetail({ service }: { service: Service }) {
         <div className="container-site grid gap-10 py-16 md:grid-cols-[1fr_1.05fr] md:items-center md:gap-16 md:py-24">
         <div>
           <h1 className="font-display text-5xl font-bold leading-[0.9] text-on-footer sm:text-7xl">{service.title}</h1>
+          {service.subtitle && <p className="mt-5 font-display text-2xl font-semibold text-accent sm:text-3xl">{service.subtitle}</p>}
           <div className="mt-7 space-y-5 text-lg leading-relaxed text-on-footer-muted">{service.intro.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
         </div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">

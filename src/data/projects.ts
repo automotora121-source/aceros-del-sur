@@ -104,13 +104,13 @@ export const projects: Project[] = [
     category: "Montaje de estructura y cubierta",
     summary: "Montaje de la estructura y la cubierta de un galpón industrial de gran porte en Mercedes, Soriano.",
     description: "Montamos este galpón industrial de gran porte en Mercedes, Soriano, desde la estructura hasta la cubierta.",
-    coverImage: image("/aceros-del-sur/proyectos/mercedes/mercedes-01-portada.jpg", "Dos grúas izando un pórtico del galpón"),
+    coverImage: image("/aceros-del-sur/proyectos/mercedes/mercedes-01-portada.webp", "Dos grúas izando un pórtico del galpón"),
     introTitle: "Sobre el proyecto",
     introParagraphs: [
       "Montamos este galpón industrial de gran porte en Mercedes, Soriano, desde la estructura hasta la cubierta, en un predio abierto rodeado de campo.",
       "Izamos los pórticos de alma llena con dos grúas trabajando en conjunto y, sobre ellos, colocamos las correas y los arriostramientos del techo.",
     ],
-    introImage: image("/aceros-del-sur/proyectos/mercedes/mercedes-02-estructura.jpg", "Pórticos y correas del galpón durante el montaje"),
+    introImage: image("/aceros-del-sur/proyectos/mercedes/mercedes-02-estructura.webp", "Pórticos y correas del galpón durante el montaje"),
     workTitle: "Una cubierta pensada para durar",
     workParagraphs: [
       "Cerramos el galpón con cubierta de chapa, colocada sobre las correas y alineada a lo largo de toda la nave.",

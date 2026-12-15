@@ -44,7 +44,7 @@ const overlay = Buffer.from(`<svg width="${W}" height="${H}" xmlns="http://www.w
   <rect width="${W}" height="${H}" fill="#07111f" fill-opacity="0.62"/>
   <text x="600" y="500" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="#ffffff">Aceros del Sur · Montajes metálicos</text>
 </svg>`);
-const base = await (await crop("/aceros-del-sur/proyectos/mercedes/mercedes-01-portada.jpg", 0.3)).toBuffer();
+const base = await (await crop("/aceros-del-sur/proyectos/mercedes/mercedes-01-portada.webp", 0.3)).toBuffer();
 await save(sharp(base).composite([
   { input: overlay },
   { input: logo.data, top: 100, left: Math.round((W - logo.info.width) / 2) },

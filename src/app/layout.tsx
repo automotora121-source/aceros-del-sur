@@ -30,6 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: site.meta.title,
   description: site.meta.description,
+  keywords: ["estructuras livianas", "naves industriales de gran porte", "cañería acero inoxidable", "mantenimiento industrial", "montajes metálicos", "estructuras metálicas", "Uruguay"],
   icons: {
     icon: [
       { url: "/icons/icon-32.png", sizes: "32x32", type: "image/png" },
