@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: siteUrl },
     { url: `${siteUrl}/empresa` },
     ...services.map((service) => ({ url: `${siteUrl}/servicios/${service.slug}` })),
+    { url: `${siteUrl}/proyectos` },
     ...projects.map((project) => ({ url: `${siteUrl}/proyectos/${project.slug}` })),
   ];
 }

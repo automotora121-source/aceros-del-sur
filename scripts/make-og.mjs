@@ -36,6 +36,8 @@ await mkdir("public/icons", { recursive: true });
 for (const s of services) await save(await crop(s.intro.image.src, focus[s.slug]), `public/og/servicios/${s.slug}.jpg`);
 for (const p of projects) await save(await crop(p.coverImage.src, focus[p.slug]), `public/og/proyectos/${p.slug}.jpg`);
 await save(await crop("/aceros-del-sur/aceros-instagram-30.webp"), "public/og/empresa.jpg");
+// Listado de proyectos: portada del primer proyecto
+await save(await crop(projects[0].coverImage.src, focus[projects[0].slug]), "public/og/proyectos.jpg");
 
 // Home: foto de obra + capa oscura + logo + texto
 const shield = await sharp("assets/logo-original.png").trim().png().toBuffer();
