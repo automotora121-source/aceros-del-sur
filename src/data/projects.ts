@@ -164,6 +164,8 @@ export const projects: Project[] = [
       { title: "Armado de paneles sobre bastidor", icon: "hammer" },
     ],
     gallery: [
+      image("/aceros-del-sur/proyectos/caneria/caneria-01-portada.webp", "Panel de cañería de acero al carbono en armado en el taller"),
+      image("/aceros-del-sur/proyectos/caneria/caneria-02-serpentin.webp", "Panel con codos soldados sobre su bastidor"),
       image("/aceros-del-sur/proyectos/caneria/caneria-04-soldadura.webp", "Detalle del cordón de soldadura en una brida", "center 40%"),
       image("/aceros-del-sur/proyectos/caneria/caneria-05-taller.webp", "Caño de acero en la morsa y brida preparada para soldar en el banco del taller", "center 45%"),
     ],
