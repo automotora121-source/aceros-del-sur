@@ -126,7 +126,7 @@ export const services: Service[] = [
   },
   {
     slug: "mantenimiento-industrial",
-    cardImage: image("/aceros-del-sur/aceros-instagram-03.webp", "Calentamiento con soplete de una pieza curva sujeta con prensas"),
+    cardImage: image("/aceros-del-sur/aceros-instagram-14.webp", "Dos operarios en plataforma elevadora junto a una fachada de chapa al atardecer", "center 14%"),
     title: "Mantenimiento industrial",
     subtitle: "Mantenimiento en plantas industriales y mecánica industrial",
     summary: "Reparación, modificación y mantenimiento de estructuras e instalaciones metálicas existentes.",
