@@ -135,6 +135,43 @@ export const projects: Project[] = [
       description: "Montaje de la estructura y la cubierta de un galpón industrial de gran porte en Mercedes, Soriano.",
     },
   },
+  {
+    slug: "paneles-alta-presion",
+    title: "Paneles de cañería de alta presión",
+    category: "Fabricación en taller",
+    summary: "Fabricación en taller de paneles de cañería de alta presión, con soldadura de codos y bridas.",
+    description: "Fabricación en taller de paneles de cañería de alta presión, con soldadura de codos y bridas.",
+    coverImage: image("/aceros-del-sur/proyectos/caneria/caneria-01-portada.webp", "Panel de cañería de acero al carbono en armado en el taller"),
+    introTitle: "Sobre el proyecto",
+    introParagraphs: [
+      "Fabricamos en nuestro taller paneles de cañería de alta presión, armados tramo a tramo con codos soldados y montados sobre su bastidor.",
+    ],
+    introImage: image("/aceros-del-sur/proyectos/caneria/caneria-02-serpentin.webp", "Panel con codos soldados sobre su bastidor"),
+    workTitle: "El trabajo realizado",
+    workParagraphs: [
+      "Cortamos, presentamos y soldamos cada tramo y cada codo para lograr un recorrido continuo y parejo. En las bridas hicimos soldaduras de terminación prolija, con un cordón uniforme en todo el perímetro, como exige una instalación que trabaja a presión.",
+      "Trabajamos tanto en acero al carbono como en inoxidable, según lo que pida cada instalación.",
+    ],
+    workImage: image("/aceros-del-sur/proyectos/caneria/caneria-03-brida.webp", "Soldadura de cañería sobre brida", "center 42%"),
+    details: [
+      { label: "Tipo de trabajo", value: "Fabricación en taller", icon: "hammer" },
+      { label: "Material", value: "Acero al carbono e inoxidable", icon: "settings" },
+    ],
+    scopeItems: [
+      { title: "Corte y preparación de cañería", icon: "ruler" },
+      { title: "Soldadura de codos y tramos", icon: "flame" },
+      { title: "Soldadura de bridas", icon: "flame" },
+      { title: "Armado de paneles sobre bastidor", icon: "hammer" },
+    ],
+    gallery: [
+      image("/aceros-del-sur/proyectos/caneria/caneria-04-soldadura.webp", "Detalle del cordón de soldadura en una brida", "center 40%"),
+      image("/aceros-del-sur/proyectos/caneria/caneria-05-taller.webp", "Caño de acero en la morsa y brida preparada para soldar en el banco del taller", "center 45%"),
+    ],
+    metadata: {
+      title: "Paneles de cañería de alta presión | Aceros del Sur",
+      description: "Fabricación en taller de paneles de cañería de alta presión, con soldadura de codos y bridas.",
+    },
+  },
 ];
 
 export const getProject = (slug: string) => projects.find((project) => project.slug === slug);

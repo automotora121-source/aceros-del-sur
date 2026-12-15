@@ -22,13 +22,13 @@ export function FeaturedProjects() {
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-on-footer-muted">{content.intro}</p>
         </div>
-        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {content.items.map((item, i) => (
             <Reveal as="li" delay={i * 80} key={item.name}>
               <a href={item.href} className="group block overflow-hidden rounded-2xl bg-white text-ink">
                 <div className="relative aspect-[4/3] overflow-hidden bg-surface-alt">
                   <Photo
-                    sizes="(min-width:768px) 33vw, 100vw"
+                    sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"
                     src={item.image.src}
                     alt={item.image.alt}
                    

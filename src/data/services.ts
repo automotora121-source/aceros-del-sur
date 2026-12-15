@@ -99,7 +99,7 @@ export const services: Service[] = [
         "La fabricación a medida permite resolver piezas, componentes y soluciones especiales que no parten de un modelo estándar.",
         "Aceros del Sur puede trabajar a partir de planos definidos o de una necesidad inicial que requiera evaluación, y fabrica cañería en acero al carbono e inoxidable, con serpentines y bridas.",
       ],
-      image: image("/aceros-del-sur/servicios/fabricacion-serpentin-01.webp", "Serpentín de caños de acero con curvas soldadas, en armado sobre la mesa del taller"),
+      image: image("/aceros-del-sur/aceros-instagram-08.webp", "Gran aro de chapa en armado dentro del taller"),
     },
     included: [
       { title: "Fabricación según planos", description: "Desarrollo a partir de documentación definida.", icon: "ruler" },
@@ -116,7 +116,7 @@ export const services: Service[] = [
         "Los planos, las medidas y la información disponible permiten definir el alcance de cada pieza o componente.",
         "Cuando el proyecto parte de una necesidad particular, el primer paso es comprender qué debe resolver la fabricación y qué información hace falta para avanzar.",
       ],
-      image: image("/aceros-del-sur/servicios/soldadura-brida-02.webp", "Cordón de soldadura con colores de temple entre un caño y una brida de acero"),
+      image: image("/aceros-del-sur/aceros-instagram-03.webp", "Calentamiento con soplete de una pieza curva sujeta con prensas"),
     },
     metadata: {
       title: "Fabricación a medida | Aceros del Sur",
@@ -153,7 +153,6 @@ export const services: Service[] = [
         "Cada instalación tiene un estado, un uso y unas condiciones particulares que deben ser consideradas antes de intervenir.",
         "Las reparaciones, modificaciones y refuerzos se plantean según la necesidad concreta y el alcance posible del trabajo, priorizando una intervención acorde a la instalación.",
       ],
-      image: image("/aceros-del-sur/servicios/soldadura-brida-01.webp", "Soldadura de color azul y violeta alrededor de la base de un caño sobre una brida"),
     },
     metadata: {
       title: "Mantenimiento industrial | Aceros del Sur",
