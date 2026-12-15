@@ -218,7 +218,11 @@ export const acerosDelSur: SiteConfig = {
       src: "/aceros-del-sur/aceros-instagram-01.webp",
       alt: "Estructura metálica y cubierta industrial en obra",
     },
-    items: projects.slice(0, 3).map((project) => ({
+    // Proyectos que se muestran en la home, en este orden (el resto está en /proyectos)
+    items: ["galpon-industrial-gerdau", "marquesina-asuan", "paneles-alta-presion"]
+      .map((slug) => projects.find((project) => project.slug === slug))
+      .filter((project) => project !== undefined)
+      .map((project) => ({
       name: project.title,
       type: project.category,
       href: `/proyectos/${project.slug}`,
