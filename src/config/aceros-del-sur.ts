@@ -47,7 +47,7 @@ export const acerosDelSur: SiteConfig = {
     lang: "es-UY",
   },
 
-  seo: { indexar: false, url: "https://acerosdelsur.uy" },
+  seo: { indexar: true, url: "https://acerosdelsur.uy" },
 
   theme: {
     background: "#ffffff",
