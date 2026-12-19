@@ -24,7 +24,6 @@ const body = Inter({
   subsets: ["latin"],
 });
 
-const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -41,7 +40,7 @@ export const metadata: Metadata = {
   robots: site.seo.indexar
     ? { index: true, follow: true }
     : { index: false, follow: false, nocache: true },
-  verification: googleVerification ? { google: googleVerification } : undefined,
+  verification: { google: "bgm2F0H7sNA0EOUjvR11gpwRdi0GJ5w_9CXVmiZWvqY" },
 };
 
 export const viewport: Viewport = {
