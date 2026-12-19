@@ -1,11 +1,10 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config";
-import { siteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
-  const sitemap = `${siteUrl}/sitemap.xml`;
+  const sitemap = "https://acerosdelsur.uy/sitemap.xml";
 
   // Mientras seo.indexar sea false, se bloquea todo el sitio.
   if (!site.seo.indexar) {
